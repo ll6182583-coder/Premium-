@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREMIUM WORLD | اشتراكات نتفلكس</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #070709;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    @keyframes cinematicPulse {
+      0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.4; }
+      50% { transform: scale(1.12) translate(-2%, 3%); opacity: 0.65; }
+    }
+    .bg-cinematic-glow {
+      animation: cinematicPulse 10s ease-in-out infinite;
+    }
+    .glass-card {
+      background: rgba(14, 14, 18, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .red-glow-shadow {
+      box-shadow: 0 0 35px -8px rgba(220, 38, 38, 0.55);
+    }
+  </style>
+</head>
+<body class="selection:bg-red-600 selection:text-white min-h-screen relative">
+
+  <!-- Ambient Cinematic Background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="bg-cinematic-glow absolute -top-40 right-[-10%] w-[520px] h-[520px] rounded-full bg-red-700/20 blur-[130px]"></div>
+    <div class="bg-cinematic-glow absolute top-[35%] left-[-15%] w-[480px] h-[480px] rounded-full bg-red-900/15 blur-[140px]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#070709_88%)]"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-[100] hidden">
+    <div id="toast-box" class="flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold shadow-2xl bg-zinc-900/95 border-emerald-500/60 text-emerald-100">
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#070709]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <button onclick="switchView('home')" class="flex items-center gap-2.5 select-none cursor-pointer focus:outline-none">
+        <div class="w-10 h-10 relative flex items-center justify-center rounded-xl bg-gradient-to-br from-red-600 via-red-700 to-black border border-red-500/40 shadow-[0_0_20px_rgba(220,38,38,0.45)] font-black text-white">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 3H8.5L15.5 16.5V3H19V21H15.5L8.5 7.5V21H5V3Z" fill="#E50914"/>
+          </svg>
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+        </div>
+        <div class="flex flex-col leading-none text-right">
+          <span class="text-lg sm:text-xl font-black tracking-wide text-white">PREMIUM <span class="text-red-500">WORLD</span></span>
+          <span class="text-[10px] text-zinc-400 font-medium tracking-wider">اشتراكات نتفلكس | NETFLIX</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-zinc-300">
+        <button onclick="scrollToSection('hero')" class="hover:text-white transition-colors">الرئيسية</button>
+        <button onclick="scrollToSection('plans')" class="hover:text-white transition-colors">الباقات</button>
+        <button onclick="scrollToSection('why-us')" class="hover:text-white transition-colors">ليه تختارنا؟</button>
+        <button onclick="scrollToSection('faq')" class="hover:text-white transition-colors">الأسئلة الشائعة</button>
+        <button onclick="scrollToSection('support')" class="hover:text-white transition-colors">تواصل معنا</button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <button onclick="switchView('admin')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold border border-zinc-700/80 bg-zinc-900/70 hover:bg-zinc-800 hover:border-red-500/50 text-zinc-200 transition-all">
+          لوحة الأدمن
+        </button>
+        <button onclick="scrollToSection('plans')" class="px-4 py-2 rounded-lg text-sm font-bold bg-red-600 hover:bg-red-500 text-white shadow-[0_0_20px_rgba(220,38,38,0.45)] transition-all">
+          اشترك الآن
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200" aria-label="القائمة">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0b0b0f] px-4 py-4 space-y-2">
+      <button onclick="scrollToSection('hero')" class="block w-full text-right py-2 text-sm font-semibold text-zinc-200 hover:text-red-400">الرئيسية</button>
+      <button onclick="scrollToSection('plans')" class="block w-full text-right py-2 text-sm font-semibold text-zinc-200 hover:text-red-400">الباقات</button>
+      <button onclick="scrollToSection('why-us')" class="block w-full text-right py-2 text-sm font-semibold text-zinc-200 hover:text-red-400">ليه تختارنا؟</button>
+      <button onclick="scrollToSection('faq')" class="block w-full text-right py-2 text-sm font-semibold text-zinc-200 hover:text-red-400">الأسئلة الشائعة</button>
+      <button onclick="scrollToSection('support')" class="block w-full text-right py-2 text-sm font-semibold text-zinc-200 hover:text-red-400">تواصل معنا</button>
+      <button onclick="toggleMobileMenu(); switchView('admin');" class="block w-full text-right py-2.5 px-3 rounded-lg bg-zinc-900 border border-zinc-800 text-sm font-bold text-red-400">لوحة الأدمن</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- 1. HOME VIEW -->
+    <div id="view-home" class="space-y-24 pb-10">
+      <!-- Hero Section -->
+      <section id="hero" class="relative pt-16 sm:pt-24 pb-12 px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-5xl mx-auto">
+          <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-red-950/70 border border-red-500/50 text-red-200 text-xs sm:text-sm font-black mb-6 shadow-[0_0_25px_rgba(220,38,38,0.35)]">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 3H8.5L15.5 16.5V3H19V21H15.5L8.5 7.5V21H5V3Z" fill="#E50914"/>
+            </svg>
+            <span class="tracking-widest text-red-500 font-black">NETFLIX</span>
+            <span class="text-zinc-500">|</span>
+            <span>اشتراك نتفلكس بأفضل سعر في مصر</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.2] tracking-tight">
+            اشترك في
+            <span class="text-red-600 drop-shadow-[0_0_20px_rgba(229,9,20,0.6)]">نتفلكس</span>
+            واستمتع بعالم من
+            <span class="text-transparent bg-clip-text bg-gradient-to-l from-red-400 via-red-500 to-red-700">الأفلام والمسلسلات</span>
+          </h1>
+          <p class="mt-6 text-base sm:text-xl text-zinc-300 font-medium max-w-2xl mx-auto leading-relaxed">
+            خبرة أكثر من 4 سنوات في مجال الاشتراكات.
+          </p>
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="scrollToSection('plans')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-l from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold text-base shadow-[0_0_35px_rgba(220,38,38,0.55)] transition-all">
+              اشترك الآن
+            </button>
+            <button onclick="scrollToSection('why-us')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-base transition-all">
+              اعرف التفاصيل
+            </button>
+          </div>
+
+          <!-- Trust Micro-stats -->
+          <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+            <div class="glass-card border border-white/10 rounded-xl px-4 py-3.5 text-xs sm:text-sm font-bold text-zinc-200">🛡️ خبرة +4 سنوات</div>
+            <div class="glass-card border border-white/10 rounded-xl px-4 py-3.5 text-xs sm:text-sm font-bold text-zinc-200">⚡ رد سريع على واتساب</div>
+            <div class="glass-card border border-white/10 rounded-xl px-4 py-3.5 text-xs sm:text-sm font-bold text-zinc-200">🎧 دعم ومتابعة مستمرة</div>
+            <div class="glass-card border border-white/10 rounded-xl px-4 py-3.5 text-xs sm:text-sm font-bold text-zinc-200">💎 أسعار شفافة وواضحة</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subscription Plans -->
+      <section id="plans" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-red-500 text-sm font-bold">باقات الاشتراك</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-white">اختر الباقة المناسبة ليك</h2>
+          <p class="mt-3 text-zinc-400 text-sm sm:text-base">
+            جميع الباقات تشمل دعم فني ومتابعة طوال المدة، ويتم التفعيل بعد مراجعة إيصال التحويل يدوياً من الإدارة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          <!-- Plan 1 -->
+          <div class="glass-card border border-white/10 hover:border-red-500/50 rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+            <div>
+              <h3 class="text-2xl font-black text-white">شهر واحد</h3>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="text-5xl font-black text-white">80</span>
+                <span class="text-lg font-bold text-red-400">ج.م</span>
+                <span class="text-xs text-zinc-500">(80 EGP)</span>
+              </div>
+              <div class="my-6 h-px bg-white/10"></div>
+              <ul class="space-y-3 text-sm text-zinc-300">
+                <li>✔ اشتراك شهر كامل (30 يوم)</li>
+                <li>✔ جودة عالية حسب الباقة المتاحة</li>
+                <li>✔ يعمل على الأجهزة المدعومة</li>
+                <li>✔ دعم فني طوال مدة الاشتراك</li>
+                <li>✔ تسليم سريع بعد مراجعة الدفع</li>
+              </ul>
+            </div>
+            <button onclick="selectPlan('plan-1m')" class="mt-8 w-full py-3.5 rounded-xl bg-white/10 hover:bg-red-600 text-white font-extrabold text-sm border border-white/10 transition-all">اشترك الآن</button>
+          </div>
+
+          <!-- Plan 2 (Popular) -->
+          <div class="relative bg-gradient-to-b from-[#1a0909] via-[#110b0e] to-[#0c0c10] border-2 border-red-600/80 red-glow-shadow lg:scale-[1.04] rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+            <div class="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shadow-lg">الأكثر طلباً</div>
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-black text-white">شهرين</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-bold">وفر 10 ج.م</span>
+              </div>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="text-5xl font-black text-white">150</span>
+                <span class="text-lg font-bold text-red-400">ج.م</span>
+                <span class="text-xs text-zinc-500">(150 EGP)</span>
+              </div>
+              <div class="my-6 h-px bg-white/10"></div>
+              <ul class="space-y-3 text-sm text-zinc-300">
+                <li>✔ اشتراك شهرين كاملين (60 يوم)</li>
+                <li>✔ جودة عالية حسب الباقة المتاحة</li>
+                <li>✔ يعمل على الأجهزة المدعومة</li>
+                <li>✔ أولوية في الدعم والمتابعة</li>
+                <li>✔ تسليم سريع بعد مراجعة الدفع</li>
+              </ul>
+            </div>
+            <button onclick="selectPlan('plan-2m')" class="mt-8 w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm shadow-[0_0_25px_rgba(220,38,38,0.5)] transition-all">اشترك الآن</button>
+          </div>
+
+          <!-- Plan 3 -->
+          <div class="relative glass-card border border-white/10 hover:border-red-500/50 rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+            <div class="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-zinc-800 text-red-300 border border-red-500/40 text-xs font-extrabold shadow-lg">أفضل قيمة</div>
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-black text-white">3 شهور</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-bold">وفر 20 ج.م</span>
+              </div>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="text-5xl font-black text-white">220</span>
+                <span class="text-lg font-bold text-red-400">ج.م</span>
+                <span class="text-xs text-zinc-500">(220 EGP)</span>
+              </div>
+              <div class="my-6 h-px bg-white/10"></div>
+              <ul class="space-y-3 text-sm text-zinc-300">
+                <li>✔ اشتراك 3 شهور كاملة (90 يوم)</li>
+                <li>✔ جودة عالية حسب الباقة المتاحة</li>
+                <li>✔ يعمل على الأجهزة المدعومة</li>
+                <li>✔ متابعة مستمرة طوال الـ 3 شهور</li>
+                <li>✔ تسليم سريع بعد مراجعة الدفع</li>
+              </ul>
+            </div>
+            <button onclick="selectPlan('plan-3m')" class="mt-8 w-full py-3.5 rounded-xl bg-white/10 hover:bg-red-600 text-white font-extrabold text-sm border border-white/10 transition-all">اشترك الآن</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section id="why-us" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-red-500 text-sm font-bold">ليه تختارنا؟</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-white">ثقة وخبرة تفرق معاك</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="glass-card border border-white/10 rounded-2xl p-6">
+            <h3 class="font-bold text-white text-base mb-2">خبرة أكثر من 4 سنوات</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">أكثر من 4 سنوات خبرة في مجال الاشتراكات الرقمية وخدمة مئات العملاء في مصر.</p>
+          </div>
+          <div class="glass-card border border-white/10 rounded-2xl p-6">
+            <h3 class="font-bold text-white text-base mb-2">سرعة الرد</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">فريقنا بيرد على رسائلك واستفساراتك بأسرع وقت عبر واتساب.</p>
+          </div>
+          <div class="glass-card border border-white/10 rounded-2xl p-6">
+            <h3 class="font-bold text-white text-base mb-2">خدمة عملاء ومتابعة</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">دعم فني متواصل طوال مدة اشتراكك بدون أي انقطاع.</p>
+          </div>
+          <div class="glass-card border border-white/10 rounded-2xl p-6">
+            <h3 class="font-bold text-white text-base mb-2">أسعار منافسة</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">أفضل قيمة مقابل سعر في مصر مع خصومات على الباقات الطويلة.</p>
+          </div>
+          <div class="glass-card border border-white/10 rounded-2xl p-6">
+            <h3 class="font-bold text-white text-base mb-2">شفافية في الأسعار</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">السعر اللي بتشوفه هو اللي بتدفعه بالظبط بدون أي رسوم مخفية.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-red-500 text-sm font-bold">خطوات بسيطة</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-white">إزاي تشترك في 4 خطوات؟</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card border border-white/10 rounded-2xl p-6 text-center hover:border-red-500/40 transition-all">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 font-black text-xl flex items-center justify-center mb-4">1</div>
+            <h3 class="font-bold text-white text-base mb-1.5">اختر باقتك</h3>
+            <p class="text-xs text-zinc-400">اختر شهر، شهرين، أو 3 شهور حسب اللي يناسبك.</p>
+          </div>
+          <div class="glass-card border border-white/10 rounded-2xl p-6 text-center hover:border-red-500/40 transition-all">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 font-black text-xl flex items-center justify-center mb-4">2</div>
+            <h3 class="font-bold text-white text-base mb-1.5">حوّل فودافون / أورنج كاش</h3>
+            <p class="text-xs text-zinc-400">حوّل المبلغ المطلوب بالظبط واحتفظ بصورة الإيصال.</p>
+          </div>
+          <div class="glass-card border border-white/10 rounded-2xl p-6 text-center hover:border-red-500/40 transition-all">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 font-black text-xl flex items-center justify-center mb-4">3</div>
+            <h3 class="font-bold text-white text-base mb-1.5">أرسل بيانات الطلب</h3>
+            <p class="text-xs text-zinc-400">ارفع الإيصال واضغط تأكيد عبر رسالة واتساب الجاهزة.</p>
+          </div>
+          <div class="glass-card border border-white/10 rounded-2xl p-6 text-center hover:border-red-500/40 transition-all">
+            <div class="w-12 h-12 mx-auto rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 font-black text-xl flex items-center justify-center mb-4">4</div>
+            <h3 class="font-bold text-white text-base mb-1.5">المراجعة والتفعيل</h3>
+            <p class="text-xs text-zinc-400">الإدارة بتراجع التحويل يدوياً وتفعّل اشتراكك بسرعة.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supported Devices & Terms Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card border border-white/10 rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="text-red-500 text-xs font-bold">قبل ما تشترك</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-black text-white">الأجهزة المدعومة وشروط الاستخدام</h2>
+            <ul class="mt-5 space-y-3 text-sm text-zinc-300">
+              <li>✔ مدة الاشتراك تبدأ من تاريخ التفعيل اليدوي (30 / 60 / 90 يوم).</li>
+              <li>✔ كل عمليات الدفع بتتراجع يدوياً من الإدارة لضمان الأمان.</li>
+              <li>✔ يرجى الالتزام بتعليمات الدخول والاستخدام المرسلة مع التفعيل.</li>
+            </ul>
+            <div class="mt-5 p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+              إخلاء مسؤولية: PREMIUM WORLD جهة مستقلة لتقديم وبيع الاشتراكات وليست تابعة رسمياً لشركة Netflix.
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="p-5 rounded-2xl bg-[#0e0e13] border border-white/10">
+              <div class="text-3xl mb-2">📱</div>
+              <div class="font-bold text-sm text-white">موبايل</div>
+              <div class="text-xs text-zinc-500">Android & iPhone</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#0e0e13] border border-white/10">
+              <div class="text-3xl mb-2">📲</div>
+              <div class="font-bold text-sm text-white">تابلت</div>
+              <div class="text-xs text-zinc-500">iPad & Tablets</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#0e0e13] border border-white/10">
+              <div class="text-3xl mb-2">💻</div>
+              <div class="font-bold text-sm text-white">لابتوب وكمبيوتر</div>
+              <div class="text-xs text-zinc-500">Windows & Mac</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#0e0e13] border border-white/10">
+              <div class="text-3xl mb-2">📺</div>
+              <div class="font-bold text-sm text-white">شاشات سمارت</div>
+              <div class="text-xs text-zinc-500">Smart TVs</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support -->
+      <section id="support" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div class="rounded-3xl bg-gradient-to-l from-red-950/60 via-[#120b0d] to-[#0c0c10] border border-red-500/30 p-8 sm:p-12 text-center">
+          <h2 class="text-2xl sm:text-3xl font-black text-white">محتاج مساعدة أو عندك استفسار؟</h2>
+          <p class="mt-3 text-sm sm:text-base text-zinc-300 max-w-xl mx-auto">
+            فريق خدمة عملاء PREMIUM WORLD موجود للرد على كل أسئلتك ومساعدتك في اختيار الباقة أو متابعة طلبك عبر واتساب.
+          </p>
+          <a id="support-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-[0_0_25px_rgba(16,185,129,0.4)] transition-all">
+            تواصل معنا عبر واتساب
+          </a>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <div class="text-center mb-10">
+          <span class="text-red-500 text-sm font-bold">الأسئلة الشائعة</span>
+          <h2 class="mt-2 text-3xl font-black text-white">عندك سؤال؟ دي إجابته</h2>
+        </div>
+        <div id="faq-container" class="space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- 2. CHECKOUT VIEW -->
+    <div id="view-checkout" class="hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <button onclick="switchView('home')" class="inline-flex items-center gap-2 text-sm font-bold text-zinc-400 hover:text-white mb-6">
+        ← العودة للباقات
+      </button>
+      <div class="mb-8">
+        <h1 class="text-2xl sm:text-4xl font-black text-white">إتمام الطلب والدفع</h1>
+        <p class="mt-2 text-sm text-zinc-400">املا بياناتك وحوّل المبلغ عبر فودافون كاش أو أورنج كاش وارفع صورة الإيصال لتأكيد طلبك.</p>
+      </div>
+
+      <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Customer Info -->
+          <div class="glass-card border border-white/10 rounded-2xl p-6 space-y-4">
+            <h2 class="text-lg font-extrabold text-white">1. بيانات العميل</h2>
+            <div>
+              <label class="block text-sm font-semibold text-zinc-300 mb-1.5">الاسم الكامل *</label>
+              <input id="cust-name" type="text" required placeholder="مثال: أحمد محمد علي" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700 focus:border-red-500 focus:outline-none text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-zinc-300 mb-1.5">رقم الواتساب *</label>
+              <input id="cust-phone" type="tel" required dir="ltr" placeholder="01012345678" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700 focus:border-red-500 focus:outline-none text-white text-sm text-right" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-zinc-300 mb-1.5">الباقة المختارة *</label>
+              <select id="plan-select" onchange="updateCheckoutSummary()" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700 focus:border-red-500 focus:outline-none text-white text-sm">
+                <option value="plan-1m">شهر واحد — 80 ج.م</option>
+                <option value="plan-2m" selected>شهرين — 150 ج.م</option>
+                <option value="plan-3m">3 شهور — 220 ج.م</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-zinc-300 mb-1.5">ملاحظات إضافية (اختياري)</label>
+              <textarea id="cust-notes" rows="2" placeholder="لو عندك أي ملاحظة..." class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700 focus:border-red-500 focus:outline-none text-white text-sm resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Vodafone Cash & Orange Cash -->
+          <div class="glass-card border border-red-500/30 rounded-2xl p-6 space-y-5">
+            <h2 class="text-lg font-extrabold text-white">2. الدفع عبر المحافظ الإلكترونية (مراجعة يدوية)</h2>
+            
+            <!-- Vodafone Cash Card -->
+            <div class="p-4 rounded-xl bg-red-950/35 border border-red-500/40 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-[#E60000] flex items-center justify-center shadow-lg shrink-0">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.1 13.8c-1.8 0-3.2-1.3-3.2-3.1 0-1.9 1.4-3.3 3.4-3.3.5 0 .9.1 1.3.2-.3-1.4-1.3-2.5-2.7-2.8l.4-1.3c2.4.5 4.2 2.5 4.2 5.2 0 3.1-1.6 5.1-3.4 5.1z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block text-xs text-red-300 font-bold">فودافون كاش (Vodafone Cash)</span>
+                    <span id="vf-number" dir="ltr" class="inline-block mt-0.5 text-lg sm:text-xl font-black text-white tracking-wider">01009603253</span>
+                  </div>
+                </div>
+                <button type="button" onclick="copyNumber(CONFIG.VODAFONE_CASH_NUMBER, 'فودافون كاش')" class="px-3.5 py-2 rounded-lg bg-[#E60000] hover:bg-red-500 text-white text-xs font-bold">نسخ الرقم</button>
+              </div>
+            </div>
+
+            <!-- Orange Cash Card -->
+            <div class="p-4 rounded-xl bg-orange-950/35 border border-orange-500/40 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-[#FF7900] flex items-center justify-center shadow-lg shrink-0 font-black text-black text-[10px] leading-none">
+                    orange
+                  </div>
+                  <div>
+                    <span class="block text-xs text-orange-300 font-bold">أورنج كاش (Orange Cash)</span>
+                    <span id="oc-number" dir="ltr" class="inline-block mt-0.5 text-lg sm:text-xl font-black text-white tracking-wider">01205908970</span>
+                  </div>
+                </div>
+                <button type="button" onclick="copyNumber(CONFIG.ORANGE_CASH_NUMBER, 'أورنج كاش')" class="px-3.5 py-2 rounded-lg bg-[#FF7900] hover:bg-orange-400 text-black text-xs font-bold">نسخ الرقم</button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-zinc-900/90 border border-white/10 flex items-center justify-between text-sm">
+              <span class="text-zinc-300">المبلغ المطلوب تحويله بالظبط:</span>
+              <span id="vf-amount" class="font-black text-red-400 text-lg">150 ج.م</span>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-zinc-300 mb-1.5">رقم عملية التحويل / المرجع *</label>
+              <input id="tx-ref" type="text" required placeholder="رقم العملية من رسالة التحويل" class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700 focus:border-red-500 focus:outline-none text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-zinc-300 mb-1.5">صورة إيصال التحويل *</label>
+              <input id="receipt-file" type="file" accept="image/*" required class="w-full px-4 py-3 rounded-xl bg-zinc-900/90 border border-zinc-700 text-zinc-300 text-sm" />
+              <img id="receipt-preview" class="hidden mt-3 w-32 h-32 object-cover rounded-lg border border-emerald-500/50" alt="معاينة الإيصال" />
+            </div>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="confirm-terms" type="checkbox" required class="mt-1 w-4 h-4 accent-red-600 rounded" />
+              <span class="text-xs text-zinc-300 leading-relaxed">
+                أؤكد أنني قمت بتحويل المبلغ المطلوب إلى رقم المحفظة الموضح، وأفهم أن الطلب يظل قيد المراجعة حتى التأكيد اليدوي من الإدارة.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="lg:col-span-5">
+          <div class="sticky top-28 glass-card border border-white/10 rounded-2xl p-6 space-y-5">
+            <h3 class="text-lg font-extrabold text-white">ملخص الطلب</h3>
+            <div class="p-4 rounded-xl bg-zinc-900/90 border border-white/10 space-y-3 text-sm">
+              <div class="flex justify-between"><span class="text-zinc-400">الباقة:</span><span id="sum-duration" class="font-bold text-white">شهرين</span></div>
+              <div class="flex justify-between"><span class="text-zinc-400">طريقة الدفع:</span><span class="font-bold text-zinc-200">فودافون / أورنج كاش (يدوي)</span></div>
+              <div class="flex justify-between"><span class="text-zinc-400">حالة الطلب:</span><span class="px-2 py-0.5 rounded bg-amber-950/70 border border-amber-500/40 text-amber-300 text-xs font-bold">قيد المراجعة</span></div>
+              <div class="pt-3 border-t border-white/10 flex justify-between items-center">
+                <span class="font-bold text-white">الإجمالي:</span>
+                <span id="sum-price" class="text-2xl font-black text-red-500">150 ج.م</span>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-l from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold text-base shadow-[0_0_25px_rgba(220,38,38,0.45)] transition-all">
+              تأكيد وإرسال الطلب
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3. CONFIRMATION VIEW -->
+    <div id="view-confirmation" class="hidden max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="glass-card border border-emerald-500/30 rounded-3xl p-7 sm:p-10 text-center">
+        <h1 class="text-2xl sm:text-3xl font-black text-white">تم استلام طلبك بنجاح!</h1>
+        <p class="mt-2 text-sm text-zinc-400">طلبك الآن مسجل وحالته <strong class="text-amber-300">قيد المراجعة</strong> لحين التأكيد اليدوي.</p>
+        <div id="conf-details" class="mt-7 p-5 rounded-2xl bg-zinc-900/90 border border-white/10 text-right space-y-2.5 text-sm"></div>
+        <a id="conf-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-[0_0_30px_rgba(16,185,129,0.45)] transition-all">
+          تأكيد الطلب عبر واتساب
+        </a>
+        <button onclick="switchView('home')" class="mt-6 text-sm font-bold text-zinc-400 hover:text-white">العودة للصفحة الرئيسية</button>
+      </div>
+    </div>
+
+    <!-- 4. ADMIN DASHBOARD VIEW -->
+    <div id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <!-- Login -->
+      <div id="admin-login-box" class="max-w-md mx-auto py-12">
+        <div class="glass-card border border-white/10 rounded-3xl p-8">
+          <h1 class="text-2xl font-black text-white text-center">دخول لوحة الأدمن</h1>
+          <p class="mt-2 text-xs text-zinc-400 text-center">أدخل أي بريد إلكتروني وكلمة مرور للتجربة في الوضع المحلي.</p>
+          <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+            <input id="admin-email" type="email" required dir="ltr" placeholder="admin@premiumworld.eg" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm text-right" />
+            <input id="admin-pass" type="password" required dir="ltr" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm text-right" />
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">تسجيل الدخول</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="admin-panel" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h1 class="text-2xl sm:text-3xl font-black text-white">لوحة تحكم PREMIUM WORLD</h1>
+          <div class="flex gap-2">
+            <button onclick="exportOrdersCSV()" class="px-4 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-xs font-bold">تصدير Excel (CSV)</button>
+            <button onclick="switchView('home')" class="px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-bold">عرض المتجر</button>
+            <button onclick="handleAdminLogout()" class="px-4 py-2 rounded-lg bg-red-950/60 border border-red-500/40 text-xs font-bold text-red-300">تسجيل الخروج</button>
+          </div>
+        </div>
+        <div id="admin-kpis" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+
+        <!-- Search & Filter Bar -->
+        <div class="glass-card border border-white/10 rounded-2xl p-4 flex flex-col md:flex-row gap-4 md:items-center justify-between">
+          <input id="admin-search" type="text" oninput="renderAdmin()" placeholder="بحث بالاسم، رقم الهاتف، رقم الطلب، أو رقم التحويل..." class="flex-1 max-w-md px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-red-500 focus:outline-none text-sm text-white" />
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setAdminFilter('all')" id="filter-all" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white">الكل</button>
+            <button onclick="setAdminFilter('pending')" id="filter-pending" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-400 border border-zinc-800">قيد المراجعة</button>
+            <button onclick="setAdminFilter('approved')" id="filter-approved" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-400 border border-zinc-800">مقبول</button>
+            <button onclick="setAdminFilter('rejected')" id="filter-rejected" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-400 border border-zinc-800">مرفوض</button>
+          </div>
+        </div>
+
+        <div class="glass-card border border-white/10 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-sm min-w-[750px]">
+              <thead class="bg-zinc-900/90 border-b border-white/10 text-zinc-400 text-xs">
+                <tr>
+                  <th class="py-3.5 px-4">رقم الطلب</th>
+                  <th class="py-3.5 px-4">العميل</th>
+                  <th class="py-3.5 px-4">الباقة</th>
+                  <th class="py-3.5 px-4">التحويل والإيصال</th>
+                  <th class="py-3.5 px-4">الحالة</th>
+                  <th class="py-3.5 px-4">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Receipt Image Zoom Modal -->
+  <div id="receipt-modal" onclick="closeReceiptModal()" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-zinc-900 border border-white/10 rounded-2xl p-3">
+      <button onclick="closeReceiptModal()" class="absolute -top-3 -left-3 w-9 h-9 rounded-full bg-red-600 hover:bg-red-500 text-white font-bold shadow-lg">✕</button>
+      <img id="receipt-modal-img" src="" alt="إيصال الدفع" class="w-full max-h-[80vh] object-contain rounded-xl" />
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floating-wa-btn" href="#" target="_blank" rel="noopener noreferrer" title="تواصل عبر واتساب" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-[0_0_25px_rgba(16,185,129,0.6)] transition-transform hover:scale-110">
+    💬
+  </a>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#050507] mt-20 py-10 px-4 text-center">
+    <p class="text-xs text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+      إخلاء مسؤولية: PREMIUM WORLD هي جهة مستقلة لتقديم وبيع الاشتراكات وليست تابعة رسمياً لشركة Netflix.
+    </p>
+    <p class="mt-3 text-xs text-zinc-600">© 2026 PREMIUM WORLD. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <script>
+    // ======= إعداداتك الخاصة =======
+    const CONFIG = {
+      VODAFONE_CASH_NUMBER: '01009603253', // رقم فودافون كاش
+      ORANGE_CASH_NUMBER: '01205908970',   // رقم أورنج كاش
+      WHATSAPP_NUMBER: '201205908970',     // رقم الواتساب
+    };
+
+    const PLANS = {
+      'plan-1m': { id: 'plan-1m', duration: 'شهر واحد', price: 80 },
+      'plan-2m': { id: 'plan-2m', duration: 'شهرين', price: 150 },
+      'plan-3m': { id: 'plan-3m', duration: '3 شهور', price: 220 },
+    };
+
+    const FAQ_ITEMS = [
+      { q: 'إزاي أفعّل الاشتراك بعد ما أختار الباقة؟', a: 'بتختار الباقة، وتدخل بياناتك وتحول المبلغ على فودافون كاش أو أورنج كاش، وبعدها بترفع صورة الإيصال ورقم العملية للمراجعة اليدوية.' },
+      { q: 'هل الدفع بيتأكد فوراً تلقائياً؟', a: 'لأ، كل الطلبات بتتراجع يدوياً من الإدارة لضمان الأمان والشفافية، وبعد التأكيد بيتم التفعيل فوراً.' },
+      { q: 'إيه الأجهزة المدعومة؟', a: 'الموبايل، التابلت، اللابتوب والكمبيوتر، والشاشات السمارت المدعومة.' },
+    ];
+
+    const STORAGE_KEY = 'pw_html_orders';
+    let receiptBase64 = '';
+    let adminFilter = 'all';
+
+    // Init
+    document.getElementById('vf-number').textContent = CONFIG.VODAFONE_CASH_NUMBER;
+    document.getElementById('oc-number').textContent = CONFIG.ORANGE_CASH_NUMBER;
+    const defaultWaUrl = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('مرحباً Premium World، عندي استفسار بخصوص اشتراكات نتفلكس.')}`;
+    document.getElementById('support-wa-link').href = defaultWaUrl;
+    document.getElementById('floating-wa-btn').href = defaultWaUrl;
+    renderFAQs();
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.className = isError
+        ? 'flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold shadow-2xl bg-red-950/95 border-red-500/60 text-red-100'
+        : 'flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm font-semibold shadow-2xl bg-zinc-900/95 border-emerald-500/60 text-emerald-100';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function copyNumber(num, label) {
+      const input = document.createElement('input');
+      input.value = num;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      showToast(`تم نسخ رقم ${label}`);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function switchView(viewName) {
+      ['home', 'checkout', 'confirmation', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewName === 'admin') renderAdmin();
+    }
+
+    function scrollToSection(id) {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      if (document.getElementById('view-home').classList.contains('hidden')) {
+        switchView('home');
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 150);
+      } else {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function selectPlan(planId) {
+      document.getElementById('plan-select').value = planId;
+      updateCheckoutSummary();
+      switchView('checkout');
+    }
+
+    function updateCheckoutSummary() {
+      const plan = PLANS[document.getElementById('plan-select').value];
+      document.getElementById('sum-duration').textContent = plan.duration;
+      document.getElementById('sum-price').textContent = `${plan.price} ج.م`;
+      document.getElementById('vf-amount').textContent = `${plan.price} ج.م`;
+    }
+
+    function renderFAQs() {
+      const container = document.getElementById('faq-container');
+      container.innerHTML = FAQ_ITEMS.map((item, i) => `
+        <div class="glass-card border border-white/10 rounded-2xl overflow-hidden">
+          <button onclick="document.getElementById('faq-a-${i}').classList.toggle('hidden')" class="w-full px-6 py-4 flex items-center justify-between text-right font-bold text-white text-sm">
+            <span>${item.q}</span>
+            <span class="text-red-500">▼</span>
+          </button>
+          <div id="faq-a-${i}" class="hidden px-6 pb-4 text-sm text-zinc-400 border-t border-white/5 pt-3">${item.a}</div>
+        </div>
+      `).join('');
+    }
+
+    // Receipt preview
+    document.getElementById('receipt-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        receiptBase64 = ev.target.result;
+        const img = document.getElementById('receipt-preview');
+        img.src = receiptBase64;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Checkout Submit
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plan = PLANS[document.getElementById('plan-select').value];
+      const order = {
+        id: 'ORD-' + Date.now(),
+        orderNumber: `PW-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+        customerName: document.getElementById('cust-name').value.trim(),
+        phoneNumber: document.getElementById('cust-phone').value.trim(),
+        planDuration: plan.duration,
+        planPrice: plan.price,
+        notes: document.getElementById('cust-notes').value.trim(),
+        transactionRef: document.getElementById('tx-ref').value.trim(),
+        receiptImage: receiptBase64,
+        status: 'pending',
+      };
+
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      orders.unshift(order);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+
+      // Confirmation view
+      document.getElementById('conf-details').innerHTML = `
+        <div class="flex justify-between"><span class="text-zinc-400">رقم الطلب:</span><span class="font-black text-white">${order.orderNumber}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">الاسم:</span><span class="font-bold text-white">${order.customerName}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">الباقة:</span><span class="font-bold text-white">${order.planDuration}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">السعر:</span><span class="font-bold text-red-400">${order.planPrice} ج.م</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">رقم التحويل:</span><span class="font-bold text-zinc-200">${order.transactionRef}</span></div>
+      `;
+
+      const waMsg = `مرحباً Premium World، أنا عايز أأكد طلب اشتراك نتفلكس.\n\nرقم الطلب: ${order.orderNumber}\nالاسم: ${order.customerName}\nالباقة: ${order.planDuration}\nالسعر: ${order.planPrice} EGP\nرقم الهاتف: ${order.phoneNumber}\nرقم التحويل: ${order.transactionRef}\n\nمرفق إثبات الدفع، برجاء مراجعة الطلب وتأكيد الاشتراك.`;
+      document.getElementById('conf-wa-btn').href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+
+      showToast('تم إرسال طلبك بنجاح!');
+      switchView('confirmation');
+    });
+
+    // Admin
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      localStorage.setItem('pw_html_admin', 'true');
+      renderAdmin();
+      showToast('تم تسجيل الدخول إلى لوحة الأدمن');
+    }
+
+    function handleAdminLogout() {
+      localStorage.removeItem('pw_html_admin');
+      renderAdmin();
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const idx = orders.findIndex(o => o.id === orderId);
+      if (idx !== -1) {
+        orders[idx].status = newStatus;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+        renderAdmin();
+        showToast('تم تحديث حالة الطلب');
+      }
+    }
+
+    function setAdminFilter(filter) {
+      adminFilter = filter;
+      ['all', 'pending', 'approved', 'rejected'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (btn) {
+          btn.className = f === filter
+            ? 'px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white'
+            : 'px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-400 border border-zinc-800';
+        }
+      });
+      renderAdmin();
+    }
+
+    function openReceiptModal(src) {
+      document.getElementById('receipt-modal-img').src = src;
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    function exportOrdersCSV() {
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (!orders.length) {
+        showToast('لا توجد طلبات لتصديرها', true);
+        return;
+      }
+      const headers = ['رقم الطلب', 'الاسم', 'رقم الهاتف', 'الباقة', 'السعر', 'رقم التحويل', 'الحالة', 'ملاحظات'];
+      const rows = orders.map(o => [
+        o.orderNumber,
+        o.customerName,
+        o.phoneNumber,
+        o.planDuration,
+        o.planPrice,
+        o.transactionRef,
+        o.status,
+        (o.notes || '').replace(/,/g, ' ')
+      ].join(','));
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `premium_world_orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير الطلبات بنجاح');
+    }
+
+    function renderAdmin() {
+      const loggedIn = localStorage.getItem('pw_html_admin') === 'true';
+      document.getElementById('admin-login-box').classList.toggle('hidden', loggedIn);
+      document.getElementById('admin-panel').classList.toggle('hidden', !loggedIn);
+      if (!loggedIn) return;
+
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const pending = orders.filter(o => o.status === 'pending').length;
+      const approved = orders.filter(o => o.status === 'approved');
+      const revenue = approved.reduce((s, o) => s + Number(o.planPrice || 0), 0);
+
+      document.getElementById('admin-kpis').innerHTML = `
+        <div class="glass-card border border-white/10 rounded-2xl p-4"><span class="text-xs text-zinc-400">إجمالي الطلبات</span><p class="text-2xl font-black mt-1">${orders.length}</p></div>
+        <div class="glass-card border border-white/10 rounded-2xl p-4"><span class="text-xs text-amber-400">قيد المراجعة</span><p class="text-2xl font-black text-amber-400 mt-1">${pending}</p></div>
+        <div class="glass-card border border-white/10 rounded-2xl p-4"><span class="text-xs text-emerald-400">مقبولة</span><p class="text-2xl font-black text-emerald-400 mt-1">${approved.length}</p></div>
+        <div class="glass-card border border-white/10 rounded-2xl p-4"><span class="text-xs text-emerald-300">إجمالي الإيرادات</span><p class="text-2xl font-black text-emerald-300 mt-1">${revenue} ج.م</p></div>
+      `;
+
+      const q = (document.getElementById('admin-search')?.value || '').trim().toLowerCase();
+      const filtered = orders.filter(o => {
+        const matchStatus = adminFilter === 'all' || o.status === adminFilter;
+        if (!matchStatus) return false;
+        if (!q) return true;
+        return (o.customerName || '').toLowerCase().includes(q)
+          || (o.phoneNumber || '').toLowerCase().includes(q)
+          || (o.orderNumber || '').toLowerCase().includes(q)
+          || (o.transactionRef || '').toLowerCase().includes(q);
+      });
+
+      document.getElementById('admin-orders-tbody').innerHTML = filtered.length === 0
+        ? `<tr><td colspan="6" class="py-10 text-center text-zinc-500">لا توجد طلبات مطابقة للبحث.</td></tr>`
+        : filtered.map(o => `
+          <tr>
+            <td class="py-4 px-4 font-bold">${o.orderNumber}</td>
+            <td class="py-4 px-4"><div>${o.customerName}</div><div class="text-xs text-zinc-400">${o.phoneNumber}</div></td>
+            <td class="py-4 px-4"><div>${o.planDuration}</div><div class="text-xs text-red-400 font-bold">${o.planPrice} ج.م</div></td>
+            <td class="py-4 px-4 text-xs">
+              <div>${o.transactionRef}</div>
+              ${o.receiptImage ? `<button onclick="openReceiptModal('${o.receiptImage}')" class="mt-1 px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-sky-300 font-bold">عرض الإيصال</button>` : ''}
+            </td>
+            <td class="py-4 px-4">
+              ${o.status === 'pending' ? '<span class="px-2 py-1 rounded bg-amber-950/70 text-amber-300 text-xs font-bold">قيد المراجعة</span>' : ''}
+              ${o.status === 'approved' ? '<span class="px-2 py-1 rounded bg-emerald-950/70 text-emerald-300 text-xs font-bold">مقبول</span>' : ''}
+              ${o.status === 'rejected' ? '<span class="px-2 py-1 rounded bg-red-950/70 text-red-300 text-xs font-bold">مرفوض</span>' : ''}
+            </td>
+            <td class="py-4 px-4 space-x-1 space-x-reverse">
+              <button onclick="updateOrderStatus('${o.id}', 'approved')" class="px-2.5 py-1 rounded bg-emerald-600/20 text-emerald-300 text-xs font-bold">قبول</button>
+              <button onclick="updateOrderStatus('${o.id}', 'rejected')" class="px-2.5 py-1 rounded bg-red-600/20 text-red-300 text-xs font-bold">رفض</button>
+              ${o.status !== 'pending' ? `<button onclick="updateOrderStatus('${o.id}', 'pending')" class="px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 text-xs font-bold">مراجعة</button>` : ''}
+            </td>
+          </tr>
+        `).join('');
+    }
+  </script>
+</body>
+</html>
